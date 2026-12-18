@@ -115,7 +115,6 @@
     <div><h3>Mean IoU</h3><p>For each question, divide the overlap of cited and annotated intervals by their union, then average across all questions.</p></div>
     <div><h3>Joint accuracy</h3><p>The share of all questions with both a correct answer and a temporal IoU above 0.3.</p></div>
    </div>
-   <details><summary>How should I interpret the intervals?</summary><p>We merge overlapping intervals within each set before measuring duration. An empty citation scores zero. Temporal IoU measures agreement with the annotated intervals. It cannot establish which frames caused a prediction. An alternative valid moment or an imprecise boundary can lower the score.</p><p>The <a href="#wbLabel">interactive timeline</a> uses question 1628 from CG-Bench 1.1. The released answer is A, “Under the waterfall.” Each button selects four seconds starting at the displayed time. The human annotation covers 10:36–10:40. The question is shortened for display. Your selection illustrates the scoring rule and does not affect agent results.</p></details>
  </div></section>
 
  <section class="wrap area" id="leaderboard">
