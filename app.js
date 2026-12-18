@@ -149,7 +149,6 @@ function switchRelease(id){
   $('#tableView').scrollLeft=0;showRank();
 }
 for(const id of ['hard','original'])$('#'+id).onclick=()=>switchRelease(id);
-$('#openOriginal').onclick=()=>{switchRelease('original');location.hash='leaderboard'};
 $('#csv').onclick=()=>{
   const hard=release==='hard';
   const header=hard?['Domain','Participant','Harness','MCQ Acc. (%)','mIoU (%)','Joint Acc. (%)','Joint passes','Questions']:columns.map((v,i)=>i?v+' (%)':v);
@@ -160,14 +159,40 @@ $('#csv').onclick=()=>{
   setTimeout(()=>URL.revokeObjectURL(url),2000);
 };
 showRank();
-$('#copy').onclick=async e=>{
-  const b=e.currentTarget,code=$('#bibtex');
-  try{await navigator.clipboard.writeText(code.textContent);b.textContent='Copied'}
-  catch{
-    const r=document.createRange();r.selectNodeContents(code);window.getSelection().removeAllRanges();window.getSelection().addRange(r);
-    b.textContent=document.execCommand('copy')?'Copied':'Select and copy';
+const bib=$('#bibtex'), disclosure=$('#toggleBib'), copyLabel=$('#copy span');
+function showBib(expanded){
+  bib.hidden=!expanded;
+  disclosure.setAttribute('aria-expanded',String(expanded));
+  disclosure.title=expanded?'Hide BibTeX':'Show BibTeX';
+  disclosure.setAttribute('aria-label',disclosure.title);
+}
+disclosure.onclick=()=>{
+  showBib(bib.hidden);
+  if(!bib.hidden)bib.scrollIntoView({block:'nearest'});
+};
+let copyTimer;
+$('#copy').onclick=async ()=>{
+  let copied=false;
+  try{
+    await navigator.clipboard.writeText(bib.textContent);
+    copied=true;
+  }catch{
+    // Browsers without clipboard permission can copy the visible selection.
+    const wasHidden=bib.hidden;
+    showBib(true);
+    const range=document.createRange(), selection=window.getSelection();
+    range.selectNodeContents(bib);
+    selection.removeAllRanges();
+    selection.addRange(range);
+    try{copied=document.execCommand('copy')}catch{}
+    if(copied){
+      selection.removeAllRanges();
+      if(wasHidden)showBib(false);
+    }else bib.scrollIntoView({block:'nearest'});
   }
-  setTimeout(()=>b.textContent='Copy BibTeX',2000);
+  copyLabel.textContent=copied?'Copied':'Select and copy';
+  clearTimeout(copyTimer);
+  copyTimer=setTimeout(()=>{copyLabel.textContent='Copy BibTeX'},2000);
 };
 
 const threshold=$('#threshold');

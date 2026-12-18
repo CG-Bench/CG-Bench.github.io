@@ -12,9 +12,9 @@
   <title>CG-Bench · White-box evaluation of long-video understanding</title>
   <meta name="description" content="CG-Bench measures whether answers are correct and whether the cited video intervals match annotated evidence. Explore CG-Bench 1.1 and the original benchmark.">
   <link rel="icon" href="assets/mark.svg">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
   <script src="results.js" defer></script>
-  <script src="app.js?v=3" defer></script>
+  <script src="app.js?v=4" defer></script>
 </head>
 <body>
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -169,32 +169,42 @@
      <div class="sensitivity" role="region" aria-label="Scores at the selected threshold" tabindex="0"><table><thead><tr><th>Agent</th><th>Correct</th><th>Joint passes</th><th>Passes / correct</th><th>Passes / all</th></tr></thead><tbody id="testRows" aria-live="polite"></tbody></table></div>
      <p class="annotation">Only agents have per-question scores for the threshold sweep and domain filters. The human reference covers all 2,417 questions at IoU &gt; 0.3.</p>
    </div>
-   <details id="archiveInfo" hidden><summary>Original leaderboard metrics</summary><p>Clue and Long measure multiple-choice accuracy on annotated segments and full videos. Rec.@IoU measures clue localization. Acc.@IoU combines localization and answer accuracy. The clue retrieval rate (CRR) compares long-video accuracy to clue accuracy. Open Acc. covers open-ended questions.</p></details>
+   <details id="archiveInfo" hidden><summary>About the original benchmark and metrics</summary><p>CG-Bench covers 12,129 questions across 1,219 videos and 14 domains. It tests perception, reasoning and hallucination. White-box evaluation asks for supporting video intervals. Black-box evaluation compares answers on full videos with answers on annotated clips.</p><p>Clue and Long measure multiple-choice accuracy on annotated segments and full videos. Rec.@IoU measures clue localization. Acc.@IoU combines localization and answer accuracy. The clue retrieval rate (CRR) compares long-video accuracy to clue accuracy. Open Acc. covers open-ended questions.</p></details>
    <details id="splitInfo"><summary>How were the 1.1 questions selected?</summary><p><a href="https://huggingface.co/datasets/CG-Bench/CG-Bench">CG-Bench 1.1</a> contains 2,417 questions from 1,010 videos. At least two of three screening models missed each question. The screening runs used Claude Opus 5.5, GPT-6.1 Sol and Gemini 4 Argon. The table reports separate agent runs. This selection concentrates questions the screening models found difficult. The scores therefore describe this subset and may differ on the full benchmark.</p></details>
  </section>
 
- <section class="research" id="research"><div class="wrap area">
-   <div class="kicker">CG-Bench &nbsp; / &nbsp; ICLR 2025</div>
-   <div class="paper">
-     <div><h2>Clue-grounded Question Answering Benchmark for Long Video Understanding</h2>
-       <p>Guo Chen, Yicheng Liu, Yifei Huang, Yuping He, Baoqi Pei, Jilan Xu, Yali Wang, Tong Lu and Limin Wang</p>
-       <div class="links"><a href="https://arxiv.org/abs/2412.12075" target="_blank" rel="noopener">Read the paper <svg><use href="#external"/></svg></a><a href="https://arxiv.org/pdf/2412.12075" target="_blank" rel="noopener">PDF <svg><use href="#external"/></svg></a><a href="https://huggingface.co/datasets/CG-Bench/CG-Bench">Dataset <svg><use href="#external"/></svg></a></div>
-     </div>
-     <div><p>The original CG-Bench pairs <strong>12,129 questions</strong> with time-stamped clues across <strong>1,219 videos</strong> and 14 domains. It covers perception, reasoning and hallucination.</p>
-      <p>White-box evaluation asks a model for the moments that support its answer. Black-box evaluation compares performance on full videos and annotated clips. The original suite also includes open-ended questions.</p>
-      <button class="text-btn" id="openOriginal">Explore the original leaderboard <svg><use href="#external"/></svg></button>
+ <section class="research" id="research" aria-labelledby="citation-heading">
+  <div class="wrap citation">
+   <div class="citation-heading">
+     <h2 id="citation-heading">Citation</h2>
+     <span>ICLR 2025</span>
+   </div>
+   <div class="citation-copy">
+     <h3><cite>CG-Bench: Clue-grounded Question Answering Benchmark for Long Video Understanding</cite></h3>
+     <p class="authors">Guo&nbsp;Chen, Yicheng&nbsp;Liu, Yifei&nbsp;Huang, Yuping&nbsp;He, Baoqi&nbsp;Pei, Jilan&nbsp;Xu, Yali&nbsp;Wang, Tong&nbsp;Lu and Limin&nbsp;Wang</p>
+     <div class="publication-links">
+       <a href="https://arxiv.org/abs/2412.12075" target="_blank" rel="noopener">Read the paper <svg aria-hidden="true"><use href="#external"/></svg></a>
+       <a href="https://huggingface.co/datasets/CG-Bench/CG-Bench" target="_blank" rel="noopener">Dataset <svg aria-hidden="true"><use href="#external"/></svg></a>
      </div>
    </div>
-   <div class="bib"><div><h3>Citation</h3><button id="copy">Copy BibTeX</button></div>
-<pre id="bibtex">@inproceedings{chen2025cgbench,
+   <div class="citation-actions">
+     <button type="button" id="copy">
+       <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="10" height="11" rx="1.8"/><path d="M12.5 4.5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h.5"/></svg>
+       <span aria-live="polite">Copy BibTeX</span>
+     </button>
+     <button type="button" id="toggleBib" aria-controls="bibtex" aria-expanded="false" aria-label="Show BibTeX" title="Show BibTeX">
+       <svg viewBox="0 0 18 18" aria-hidden="true"><path d="m4 7 5 5 5-5"/></svg>
+     </button>
+   </div>
+   <pre id="bibtex" tabindex="0" aria-label="BibTeX citation" hidden>@inproceedings{chen2025cgbench,
   title  = {{CG-Bench}: Clue-grounded Question Answering Benchmark for Long Video Understanding},
   author = {Guo Chen and Yicheng Liu and Yifei Huang and Yuping He and Baoqi Pei and Jilan Xu and Yali Wang and Tong Lu and Limin Wang},
   booktitle = {The Thirteenth International Conference on Learning Representations},
   year = {2025},
   url = {https://arxiv.org/abs/2412.12075}
 }</pre>
-   </div>
- </div></section>
+  </div>
+ </section>
 </main>
 <footer class="wrap"><a class="brand" href="#top"><img src="assets/mark.svg" alt="">CG-Bench</a><span>Video excerpts are shown for research. Rights belong to the original creators.</span><a href="#top">Back to top ↑</a></footer>
 <dialog id="viewer" aria-labelledby="viewerTitle">

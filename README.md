@@ -14,7 +14,7 @@ The original results are the 22 rows of the [published CG-Bench Mini leaderboard
 
 ## Paper and visual demonstrations
 
-The navigation and the research section link to the [original paper](https://arxiv.org/abs/2412.12075). The research section also links to its PDF. The CG-Bench 1.1 results are reported separately.
+The navigation and citation section link to the [original paper](https://arxiv.org/abs/2412.12075) and dataset. The citation section shows the publication details and provides a copy button. Use the adjacent arrow to inspect the BibTeX entry. The CG-Bench 1.1 results are reported separately.
 
 The lead still, reference playback, agent citations and interactive scoring example use [source video I6kNd0SX7z4](https://www.youtube.com/watch?v=I6kNd0SX7z4), question 6299. The cover frame is from 07:50.8. Play reference shows the full annotated interval, 07:50–07:53. The comparison shortens the question. The interactive test prints the original wording. All timestamps refer to the original recording. The displayed answer and intervals are from the evaluated runs. The interactive test uses a 12-second excerpt and the released human interval of 470 to 473 seconds. No changes to the test affect the published scores.
 
