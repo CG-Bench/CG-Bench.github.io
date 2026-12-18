@@ -23,47 +23,11 @@ $('#evidenceRows').innerHTML=overall.map(({name,harness,result})=>{
   return `<li><span>${name}${label}</span><span class="pass-band" aria-hidden="true"><i style="width:${rate}%"></i></span><b>${fmt(rate)}%</b></li>`;
 }).join('');
 
-// The six candidate citations are contiguous four-second clips from Q1628.
-// The answer stays fixed so the only changing score is temporal grounding.
-const shots=all('.shot');
-const waterfalls=['assets/video/clip-0.mp4','assets/video/clip-1.mp4','assets/video/clip-2.mp4',
-                  'assets/video/clip-3.mp4','assets/video/clip-4.mp4','assets/video/clip-5.mp4'];
-const clipTime=i=>'10:'+String(24+4*i);
-let selection;
-function chooseClip(i){
-  selection=i;
-  const t=624+4*i;
-  const shared=Math.max(0,Math.min(t+4,640)-Math.max(t,636));
-  const iou=shared/(8-shared), pass=iou>0.3;
-  shots.forEach((shot,j)=>{
-    shot.setAttribute('aria-pressed',String(i===j));
-    shot.querySelector('.tag').textContent=shot.hasAttribute('data-reference')?(i===j?'Match':'Reference'):'Your clip';
-  });
-  $('#reelIoU').textContent='IoU '+fmt(iou);
-  $('#reelPass').innerHTML=pass?svg('yes')+'Joint pass':svg('no')+'Joint fail';
-  $('#reelPass').className=pass?'pass':'miss';
-  $('#watch').setAttribute('aria-label','Play selected clip from '+clipTime(i)+' to '+clipTime(i+1));
-}
-shots.forEach((shot,i)=>{
-  shot.onclick=()=>chooseClip(i);
-  shot.onkeydown=e=>{
-    if(!['ArrowRight','ArrowLeft'].includes(e.key))return;
-    e.preventDefault();
-    const j=(i+(e.key==='ArrowRight'?1:-1)+shots.length)%shots.length;
-    shots[j].focus();chooseClip(j);
-  };
-});
-chooseClip(1);
 $('#playReference').onclick=()=>{
-  openClip('Reference  ·  10:36–10:40',waterfalls[3],$('.hero-still img').getAttribute('src'),
+  openClip('Reference  ·  10:36–10:40','assets/video/clip-3.mp4',$('.hero-still img').getAttribute('src'),
     'Question 1628  ·  Where is the traveler in yellow?   A. Under the waterfall.');
 };
-$('#watch').onclick=()=>{
-  const i=selection;
-  openClip('Question 1628  ·  '+clipTime(i)+'–'+clipTime(i+1),waterfalls[i],
-    shots[i].querySelector('img').getAttribute('src'),
-    'Where is the traveler in yellow?   A. Under the waterfall.   Human annotation 10:36–10:40.   '+$('#reelIoU').textContent+'.');
-};
+
 // Local excerpts begin at 07:45 and 27:30 of the source recording.
 const viewer=$('#viewer'), player=$('#viewerVideo'), excerpt=$('#excerpt');
 const sources={astra:'assets/video/astra.mp4',sand:'assets/video/sand.mp4'};

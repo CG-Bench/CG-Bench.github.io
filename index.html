@@ -12,9 +12,9 @@
   <title>CG-Bench · White-box evaluation of long-video understanding</title>
   <meta name="description" content="CG-Bench measures whether answers are correct and whether the cited video intervals match annotated evidence. Explore CG-Bench 1.1 and the original benchmark.">
   <link rel="icon" href="assets/mark.svg">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
   <script src="results.js" defer></script>
-  <script src="app.js" defer></script>
+  <script src="app.js?v=2" defer></script>
 </head>
 <body>
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -28,7 +28,7 @@
 <a class="skip" href="#overview">Skip to results</a>
 <header id="top"><div class="wrap nav">
   <a class="brand" href="#top"><img src="assets/mark.svg" alt="">CG-Bench</a>
-  <nav aria-label="Main"><a href="#leaderboard">Leaderboard</a><a href="#protocol">Protocol</a><a href="#evaluation">Demo</a><a href="#research">Citation</a></nav>
+  <nav aria-label="Main"><a href="#evaluation">Demo</a><a href="#protocol">Scoring</a><a href="#leaderboard">Leaderboard</a><a href="#research">Citation</a></nav>
   <div class="tools"><a href="https://huggingface.co/datasets/CG-Bench/CG-Bench" target="_blank" rel="noopener"><svg><use href="#data"/></svg>Dataset</a><a href="https://arxiv.org/abs/2412.12075" target="_blank" rel="noopener">Paper <svg><use href="#external"/></svg></a></div>
 </div></header>
 <main>
@@ -56,45 +56,83 @@
        <div class="sample-size"><span><b>2,417</b> questions</span><span><b>1,010</b> videos</span><span><b>14</b> domains</span></div>
      </div>
    </div>
-   <article class="whitebox" aria-labelledby="wbLabel">
-    <div class="rule">
-      <h2 id="wbLabel"><span class="overlap-icon" aria-hidden="true"></span>White-box Evaluation Protocol</h2>
-      <div><strong>Joint pass</strong> &nbsp; Correct answer <b>+</b> temporal IoU &gt; 0.3</div>
-    </div>
-    <div class="reel" role="group" aria-label="Select a four-second citation to test the same answer against the reference from 10:36 to 10:40. Each image shows a frame one second into its clip.">
-      <button class="shot" type="button" aria-label="Cite 10:24–10:28. Waterfall between green cliffs." aria-pressed="false">
-        <img src="assets/video/iceland-625.jpg" alt="" width="600" height="338">
-        <span class="tag">Your clip</span><span class="clock">10:24</span>
-      </button>
-      <button class="shot" type="button" aria-label="Cite 10:28–10:32. A stream and a mossy hillside." aria-pressed="true">
-        <img src="assets/video/iceland-629.jpg" alt="" width="600" height="338">
-        <span class="tag">Your clip</span><span class="clock">10:28</span>
-      </button>
-      <button class="shot" type="button" aria-label="Cite 10:32–10:36. A traveler walking along the river." aria-pressed="false">
-        <img src="assets/video/iceland-633.jpg" alt="" width="600" height="338">
-        <span class="tag">Your clip</span><span class="clock">10:32</span>
-      </button>
-      <button class="shot" type="button" aria-label="Cite 10:36–10:40. The traveler in yellow at the waterfall. Human reference." aria-pressed="false" data-reference>
-        <img src="assets/video/iceland-637.jpg" alt="" width="600" height="338">
-        <span class="tag">Reference</span><span class="clock">10:36</span>
-      </button>
-      <button class="shot" type="button" aria-label="Cite 10:40–10:44. A map of the coast." aria-pressed="false">
-        <img src="assets/video/iceland-641.jpg" alt="" width="600" height="338">
-        <span class="tag">Your clip</span><span class="clock">10:40</span>
-      </button>
-      <button class="shot" type="button" aria-label="Cite 10:44–10:48. An aircraft wreck on a black sand beach." aria-pressed="false">
-        <img src="assets/video/iceland-645.jpg" alt="" width="600" height="338">
-        <span class="tag">Your clip</span><span class="clock">10:44</span>
-      </button>
-    </div>
-    <div class="reel-info">
-      <div class="reel-question"><span>Where is the traveler in yellow?</span><strong><svg><use href="#yes"/></svg>Under the waterfall</strong></div>
-      <div class="reel-response">
-        <div class="reel-score" role="status"><span id="reelIoU"></span><b id="reelPass"></b></div>
-        <button class="watch" id="watch"><svg><use href="#play"/></svg>Play clip</button>
+   <article class="citations" id="evaluation" aria-labelledby="inspect-title">
+     <div class="inspect-head">
+       <h2 id="inspect-title">Inspect the cited moments</h2>
+       <p>Which flag is farthest left in the upward shot?</p>
+     </div>
+      <div class="film">
+        <div class="time"><span>00:00</span><span class="gold">Human annotation <b>07:50–07:53</b></span><span class="joint-rule">Joint pass requires a correct answer and IoU &gt; 0.3</span><span>29:08</span></div>
+        <img src="assets/video/timeline.jpg" alt="Frames sampled across the 29-minute video, including the two shots cited below.">
+        <svg viewBox="0 0 1000 65" preserveAspectRatio="none" aria-hidden="true"><path d="M270 0V42M947 0V42" stroke="white" stroke-width="5"/><path d="M270 0V42M947 0V42" stroke="#111d2a" stroke-width="2"/><path class="wedge" d="M270 42 0 64H490Z"/><path class="wedge fail" d="M947 42 510 64H1000Z"/><circle cx="270" cy="42" r="5" fill="#087867"/><circle cx="947" cy="42" r="5" fill="#c34020"/></svg>
       </div>
-    </div>
+      <div class="pair">
+        <div class="comparison">
+          <button class="still" data-clip="gpt" aria-label="Play the 2.5 seconds cited by GPT-6.3 Astra">
+            <img src="assets/video/upward.jpg" alt="In the upward shot the American flag is on the left.">
+            <svg viewBox="0 0 556 313" class="drawing" aria-hidden="true">
+              <path d="M400 57C364 23 319 37 268 65 M284 42L266 66L296 70"/>
+              <text x="415" y="69">U.S.</text>
+            </svg>
+            <span class="stamp"><svg><use href="#play"/></svg>07:49–07:51.5</span>
+          </button>
+          <div class="clip-details">
+          <div class="agent">GPT-6.3 Astra <span>+ Codex</span></div>
+          <div class="verdict"><span>MCQ</span><b>E. American flag</b><svg class="pass" role="img" aria-label="Correct"><use href="#yes"/></svg></div>
+          <div class="verdict"><span>Joint</span><b>IoU 0.375<svg class="bars-mini" viewBox="0 0 84 18" aria-label="1.5 s of overlap" role="img"><title>The upper citation overlaps the lower annotation by 1.5 seconds.</title><path d="M1 1h19v7H1ZM53 10h30v7H53Z"/><path class="common" d="M21 1h31v7H21ZM21 10h31v7H21Z"/></svg></b><svg class="pass" role="img" aria-label="Pass"><use href="#yes"/></svg></div>
+          </div>
+        </div>
+        <div class="comparison">
+          <button class="still" data-clip="claude" aria-label="Play the 10 seconds cited by Claude Opus 5.5">
+            <img src="assets/video/castle.jpg" alt="The distant flags behind a sandcastle. The Texas flag is on the left.">
+            <svg viewBox="0 0 556 313" class="drawing" aria-hidden="true">
+              <defs><clipPath id="detail"><circle cx="434" cy="201" r="91"/></clipPath></defs>
+              <path class="guide" d="M120 39L461 111 M118 104L389 282 M44 38h81v67H44Z"/>
+              <image href="assets/video/castle.jpg" clip-path="url(#detail)" x="271.45" y="51" width="1069.4" height="602.5" preserveAspectRatio="none"/>
+              <circle cx="434" cy="201" r="91" stroke="#fff" stroke-width="5" fill="none"/>
+              <path d="M431 67C395 79 380 109 387 161 M375 143L387 162L397 140"/>
+              <text x="425" y="54">Texas</text>
+            </svg>
+            <span class="stamp"><svg><use href="#play"/></svg>27:30–27:40</span>
+          </button>
+          <div class="clip-details">
+          <div class="agent">Claude Opus 5.5 <span>+ Claude Code</span></div>
+          <div class="verdict"><span>MCQ</span><b>E. American flag</b><svg class="pass" role="img" aria-label="Correct"><use href="#yes"/></svg></div>
+          <div class="verdict"><span>Joint</span><b>IoU 0.000<svg class="bars-mini" viewBox="0 0 84 18" aria-label="No overlap" role="img"><title>The upper citation falls much later than the lower annotation.</title><path d="M32 1h51v7H32ZM1 10h15v7H1Z"/><path style="stroke:currentColor;stroke-width:1.5;fill:none" d="m24 1-5 16m10-16-5 16"/></svg></b><svg class="miss" role="img" aria-label="Fail"><use href="#no"/></svg></div>
+          </div>
+        </div>
+      </div>
    </article>
+ </section>
+
+ <section class="test" id="try-scoring" aria-labelledby="try-title">
+  <div class="wrap">
+   <div class="section-head">
+     <div><div class="kicker">Question 6299</div><h2 id="try-title">Try the scoring rule</h2></div>
+     <p>Both agents chose the U.S. flag. Only Astra cited the upward shot. Drag the endpoints or change the answer to see how the joint score changes.</p>
+   </div>
+   <div class="try">
+    <div class="player">
+      <video id="excerpt" controls playsinline preload="metadata" poster="assets/video/upward.jpg" aria-label="Silent excerpt from 07:45 to 07:57"><source src="assets/video/flags.mp4" type="video/mp4"></video>
+      <div class="caption"><span>Video excerpt &nbsp;·&nbsp; 07:45–07:57</span><span>Source ID &nbsp; I6kNd0SX7z4</span></div>
+    </div>
+    <div class="sim">
+      <div class="sim-question">In the video, when the protagonist is shooting the three flags above his head, what is the flag on the far left?</div>
+      <div class="choices"><label for="answer">Your answer</label><select id="answer"><option>A. Australian flag</option><option>B. French flag</option><option>C. British flag</option><option>D. Texas flag</option><option selected>E. American flag</option><option>F. Mexican flag</option><option>G. Canadian flag</option></select></div>
+      <div class="range-title"><label for="start">Cited clip</label><output id="times" for="start end"></output></div>
+      <div class="track" id="track"><div class="range" id="citation"><i></i></div><input id="start" type="range" min="0" max="12" step="0.1" value="4" aria-label="Clip start in seconds from 07:45"><input id="end" type="range" min="0" max="12" step="0.1" value="6.5" aria-label="Clip end in seconds from 07:45"></div>
+      <div class="track ref"><div class="range" id="reference"><i></i></div></div>
+      <div class="range-title"><span>Human annotation</span><span>07:50–07:53</span></div>
+      <div class="score" aria-live="polite"><span id="math"></span><strong id="outcome"></strong></div>
+      <div class="actions"><button id="review"><svg><use href="#play"/></svg>Play selection</button><button id="reset">Reset to Astra</button></div>
+    </div>
+   </div>
+   <details><summary>How does white-box scoring work?</summary><div class="definitions">
+      <p><strong>MCQ accuracy</strong> counts the share of questions answered correctly. A correct choice earns credit even if the agent cites the wrong scene.</p>
+      <p><strong>Temporal IoU</strong> divides the duration shared by the cited and annotated intervals by their combined duration, counting each instant once. mIoU averages this score over all questions.</p>
+      <p><strong>Joint accuracy</strong> counts a question only when the answer is correct and temporal IoU strictly exceeds 0.3. The denominator is the full question count for the selected split.</p>
+   </div></details>
+  </div>
  </section>
 
  <section class="protocol" id="protocol"><div class="wrap area">
@@ -133,77 +171,6 @@
    </div>
    <details id="archiveInfo" hidden><summary>Original leaderboard metrics</summary><p>Clue and Long measure multiple-choice accuracy on annotated segments and full videos. Rec.@IoU measures clue localization. Acc.@IoU combines localization and answer accuracy. The clue retrieval rate (CRR) compares long-video accuracy to clue accuracy. Open Acc. covers open-ended questions.</p></details>
    <details id="splitInfo"><summary>How were the 1.1 questions selected?</summary><p><a href="https://huggingface.co/datasets/CG-Bench/CG-Bench">CG-Bench 1.1</a> contains 2,417 questions from 1,010 videos. At least two of three screening models missed each question. The screening runs used Claude Opus 5.5, GPT-6.1 Sol and Gemini 4 Argon. The table reports separate agent runs. This selection concentrates questions the screening models found difficult. The scores therefore describe this subset and may differ on the full benchmark.</p></details>
- </section>
-
- <section id="evaluation" class="test">
-  <div class="wrap">
-   <div class="section-head"><div><div class="kicker">Interactive example</div><h2>Inspect the cited moments</h2></div><p>Play either submission to inspect the cited shot. Then change the answer or drag the endpoints below to test the scoring rule. These edits only affect the demo.</p></div>
-   <div class="try example-row">
-    <article class="case illustration">
-      <div class="labelrow"><span class="kicker">Question 6299 &nbsp; / &nbsp; Two submitted citations</span></div>
-      <h2>Which flag is farthest left in the upward shot?</h2>
-      <div class="film">
-        <div class="time"><span>00:00</span><span class="gold">Human annotation <b>07:50–07:53</b></span><span>29:08</span></div>
-        <img src="assets/video/timeline.jpg" alt="Frames sampled across the 29-minute video, including the two shots cited below.">
-        <svg viewBox="0 0 1000 65" preserveAspectRatio="none" aria-hidden="true"><path d="M270 0V42M947 0V42" stroke="white" stroke-width="5"/><path d="M270 0V42M947 0V42" stroke="#111d2a" stroke-width="2"/><path class="wedge" d="M270 42 0 64H490Z"/><path class="wedge fail" d="M947 42 510 64H1000Z"/><circle cx="270" cy="42" r="5" fill="#087867"/><circle cx="947" cy="42" r="5" fill="#c34020"/></svg>
-      </div>
-      <div class="pair">
-        <div class="comparison">
-          <button class="still" data-clip="gpt" aria-label="Play the 2.5 seconds cited by GPT-6.3 Astra">
-            <img src="assets/video/upward.jpg" alt="In the upward shot the American flag is on the left.">
-            <svg viewBox="0 0 556 313" class="drawing" aria-hidden="true">
-              <path d="M400 57C364 23 319 37 268 65 M284 42L266 66L296 70"/>
-              <text x="415" y="69">U.S.</text>
-            </svg>
-            <span class="stamp"><svg><use href="#play"/></svg>07:49–07:51.5</span>
-          </button>
-          <div class="agent">GPT-6.3 Astra <span>+ Codex</span></div>
-          <div class="verdict"><span>MCQ</span><b>E. American flag</b><svg class="pass" role="img" aria-label="Correct"><use href="#yes"/></svg></div>
-          <div class="verdict"><span>Joint</span><b>IoU 0.375<svg class="bars-mini" viewBox="0 0 84 18" aria-label="1.5 s of overlap" role="img"><title>The upper citation overlaps the lower annotation by 1.5 seconds.</title><path d="M1 1h19v7H1ZM53 10h30v7H53Z"/><path class="common" d="M21 1h31v7H21ZM21 10h31v7H21Z"/></svg></b><svg class="pass" role="img" aria-label="Pass"><use href="#yes"/></svg></div>
-        </div>
-        <div class="comparison">
-          <button class="still" data-clip="claude" aria-label="Play the 10 seconds cited by Claude Opus 5.5">
-            <img src="assets/video/castle.jpg" alt="The distant flags behind a sandcastle. The Texas flag is on the left.">
-            <svg viewBox="0 0 556 313" class="drawing" aria-hidden="true">
-              <defs><clipPath id="detail"><circle cx="434" cy="201" r="91"/></clipPath></defs>
-              <path class="guide" d="M120 39L461 111 M118 104L389 282 M44 38h81v67H44Z"/>
-              <image href="assets/video/castle.jpg" clip-path="url(#detail)" x="271.45" y="51" width="1069.4" height="602.5" preserveAspectRatio="none"/>
-              <circle cx="434" cy="201" r="91" stroke="#fff" stroke-width="5" fill="none"/>
-              <path d="M431 67C395 79 380 109 387 161 M375 143L387 162L397 140"/>
-              <text x="425" y="54">Texas</text>
-            </svg>
-            <span class="stamp"><svg><use href="#play"/></svg>27:30–27:40</span>
-          </button>
-          <div class="agent">Claude Opus 5.5 <span>+ Claude Code</span></div>
-          <div class="verdict"><span>MCQ</span><b>E. American flag</b><svg class="pass" role="img" aria-label="Correct"><use href="#yes"/></svg></div>
-          <div class="verdict"><span>Joint</span><b>IoU 0.000<svg class="bars-mini" viewBox="0 0 84 18" aria-label="No overlap" role="img"><title>The upper citation falls much later than the lower annotation.</title><path d="M32 1h51v7H32ZM1 10h15v7H1Z"/><path style="stroke:currentColor;stroke-width:1.5;fill:none" d="m24 1-5 16m10-16-5 16"/></svg></b><svg class="miss" role="img" aria-label="Fail"><use href="#no"/></svg></div>
-        </div>
-      </div>
-    </article>
-
-<div class="explanation"><h3>One answer, two different shots</h3><p>Both agents selected the U.S. flag. The upward shot shows it on the left. In the later view of the sandcastle, the Texas flag is on the left.</p><p>Astra’s citation shares 1.5 seconds with the annotation across a 4-second union. Opus cites a different scene with no overlap.</p><p>The reference spans 07:50–07:53, as released. The flag is visible slightly earlier, illustrating how annotation boundaries can affect IoU.</p></div></div>
-   <div class="try">
-    <div class="player">
-      <video id="excerpt" controls playsinline preload="metadata" poster="assets/video/upward.jpg" aria-label="Silent excerpt from 07:45 to 07:57"><source src="assets/video/flags.mp4" type="video/mp4"></video>
-      <div class="caption"><span>Question 6299 &nbsp;·&nbsp; 07:45–07:57</span><span>Source ID &nbsp; I6kNd0SX7z4</span></div>
-    </div>
-    <div class="sim">
-      <div class="sim-question">In the video, when the protagonist is shooting the three flags above his head, what is the flag on the far left?</div>
-      <div class="choices"><label for="answer">Your answer</label><select id="answer"><option>A. Australian flag</option><option>B. French flag</option><option>C. British flag</option><option>D. Texas flag</option><option selected>E. American flag</option><option>F. Mexican flag</option><option>G. Canadian flag</option></select></div>
-      <div class="range-title"><label for="start">Cited clip</label><output id="times" for="start end"></output></div>
-      <div class="track" id="track"><div class="range" id="citation"><i></i></div><input id="start" type="range" min="0" max="12" step="0.1" value="4" aria-label="Clip start in seconds from 07:45"><input id="end" type="range" min="0" max="12" step="0.1" value="6.5" aria-label="Clip end in seconds from 07:45"></div>
-      <div class="track ref"><div class="range" id="reference"><i></i></div></div>
-      <div class="range-title"><span>Human annotation</span><span>07:50–07:53</span></div>
-      <div class="score" aria-live="polite"><span id="math"></span><strong id="outcome"></strong></div>
-      <div class="actions"><button id="review"><svg><use href="#play"/></svg>Play selection</button><button id="reset">Reset to Astra</button></div>
-    </div>
-   </div>
-   <details><summary>How does white-box scoring work?</summary><div class="definitions">
-      <p><strong>MCQ accuracy</strong> counts the share of questions answered correctly. A correct choice earns credit even if the agent cites the wrong scene.</p>
-      <p><strong>Temporal IoU</strong> divides the duration shared by the cited and annotated intervals by their combined duration, counting each instant once. mIoU averages this score over all questions.</p>
-      <p><strong>Joint accuracy</strong> counts a question only when the answer is correct and temporal IoU strictly exceeds 0.3. The denominator is the full question count for the selected split.</p>
-   </div></details>
-  </div>
  </section>
 
  <section class="research" id="research"><div class="wrap area">
