@@ -23,9 +23,19 @@ $('#evidenceRows').innerHTML=overall.map(({name,harness,result})=>{
   return `<li><span>${name}${label}</span><span class="pass-band" aria-hidden="true"><i style="width:${rate}%"></i></span><b>${fmt(rate)}%</b></li>`;
 }).join('');
 
-$('#playReference').onclick=()=>{
-  openClip('Reference  ·  10:36–10:40','assets/video/clip-3.mp4',$('.hero-still img').getAttribute('src'),
-    'Question 1628  ·  Where is the traveler in yellow?   A. Under the waterfall.');
+// Reference playback, the timeline and the scoring widget use the same interval.
+const demo=$('#evaluation').dataset;
+const originSeconds=Number(demo.excerptStart);
+const refStart=(Number(demo.start)-originSeconds)*10;
+const refEnd=(Number(demo.end)-originSeconds)*10;
+const refLabel=stamp(refStart/10)+'–'+stamp(refEnd/10);
+const refButton=$('#playReference');
+for(const el of all('#playReference time, #evaluation .gold b, .track.ref + .range-title span:last-child')){
+  el.textContent=refLabel;
+}
+refButton.onclick=()=>{
+  openClip('Human annotation  ·  '+refLabel,refButton.dataset.src,$('.hero-still img').getAttribute('src'),
+    $('.inspect-head p').textContent+'   '+$('#answer option[selected]').textContent+'.');
 };
 
 // Local excerpts begin at 07:45 and 27:30 of the source recording.
@@ -55,7 +65,7 @@ $('#close').onclick=()=>viewer.close();
 
 const left=$('#start'),right=$('#end'),answer=$('#answer');
 function stamp(s){
-  const d=4650+Math.round(s*10);
+  const d=originSeconds*10+Math.round(s*10);
   return String(Math.floor(d/600)).padStart(2,'0')+':'+String(Math.floor(d%600/10)).padStart(2,'0')+(d%10?'.'+d%10:'');
 }
 function score(event){
@@ -65,9 +75,9 @@ function score(event){
   left.value=a/10;right.value=b/10;
   left.setAttribute('aria-valuetext',stamp(a/10));right.setAttribute('aria-valuetext',stamp(b/10));
   left.style.zIndex=a>112?4:2;
-  const lo=Math.max(a,50),hi=Math.min(b,80),inter=Math.max(0,hi-lo),union=b-a+30-inter;
+  const lo=Math.max(a,refStart),hi=Math.min(b,refEnd),inter=Math.max(0,hi-lo),union=b-a+(refEnd-refStart)-inter;
   const iou=inter/union,correct=answer.selectedIndex===4,pass=correct&&10*inter>3*union;
-  for(const [id,x,y] of [['citation',a,b],['reference',50,80]]){
+  for(const [id,x,y] of [['citation',a,b],['reference',refStart,refEnd]]){
     const bar=$('#'+id);
     bar.style.left=x/1.2+'%';bar.style.width=(y-x)/1.2+'%';
     bar.firstChild.style.left=(lo-x)*100/(y-x)+'%';bar.firstChild.style.width=inter*100/(y-x)+'%';

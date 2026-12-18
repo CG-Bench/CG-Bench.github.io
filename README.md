@@ -16,8 +16,6 @@ The original results are the 22 rows of the [published CG-Bench Mini leaderboard
 
 The navigation and the research section link to the [original paper](https://arxiv.org/abs/2412.12075). The research section also links to its PDF. The CG-Bench 1.1 results are reported separately.
 
-The first screen uses question 1628 from [video PCSqrpAWq1s](https://www.youtube.com/watch?v=PCSqrpAWq1s). The lead still is from 10:37 and the play button opens the human-annotated interval at 10:36–10:40.
-
-The comparison immediately below the results uses [source video I6kNd0SX7z4](https://www.youtube.com/watch?v=I6kNd0SX7z4), question 6299. The comparison shortens the question. The interactive test prints the original wording. All timestamps refer to the original recording. The displayed answer and intervals are from the evaluated runs. The interactive test uses a 12-second excerpt and the released human interval of 470 to 473 seconds. No changes to the test affect the published scores.
+The lead still, reference playback, agent citations and interactive scoring example use [source video I6kNd0SX7z4](https://www.youtube.com/watch?v=I6kNd0SX7z4), question 6299. The cover frame is from 07:50.8. Play reference shows the full annotated interval, 07:50–07:53. The comparison shortens the question. The interactive test prints the original wording. All timestamps refer to the original recording. The displayed answer and intervals are from the evaluated runs. The interactive test uses a 12-second excerpt and the released human interval of 470 to 473 seconds. No changes to the test affect the published scores.
 
 The video excerpts and frames are included for academic evaluation. Original creators retain their rights. See the [dataset terms](https://huggingface.co/datasets/CG-Bench/CG-Bench). DM Sans and Newsreader are distributed with their SIL Open Font Licenses in `assets/fonts`.
